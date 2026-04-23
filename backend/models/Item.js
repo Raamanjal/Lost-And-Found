@@ -1,30 +1,38 @@
 const mongoose = require('mongoose');
 
-const expenseSchema = new mongoose.Schema({
+const itemSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
         required: true
     },
-    title: {
+    itemName: {
         type: String,
         required: true,
         trim: true
     },
-    amount: {
-        type: Number,
+    description: {
+        type: String,
         required: true
     },
-    category: {
+    type: {
         type: String,
-        required: true,
-        trim: true
+        enum: ['Lost', 'Found'],
+        required: true
+    },
+    location: {
+        type: String,
+        required: true
     },
     date: {
         type: Date,
         default: Date.now,
         required: true
+    },
+    contactInfo: {
+        type: String,
+        required: true
     }
 }, { timestamps: true });
 
-module.exports = mongoose.model('Expense', expenseSchema);
+module.exports = mongoose.model('Item', itemSchema);

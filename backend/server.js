@@ -5,7 +5,7 @@ const cors = require('cors');
 const path = require('path');
 
 const authRoutes = require('./routes/auth');
-const expenseRoutes = require('./routes/expenses');
+const itemRoutes = require('./routes/items');
 
 const app = express();
 
@@ -21,7 +21,7 @@ if (process.env.NODE_ENV !== "production") {
 
 // Routes
 app.use('/api/auth', authRoutes);
-app.use('/api', expenseRoutes);
+app.use('/api', itemRoutes);
 
 if (process.env.NODE_ENV === "production") {
     app.use(express.static(path.join(__dirname, "../frontend/dist")));
